@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karthick & Adhira | Grand Wedding Celebration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700;800;900&family=Cinzel:wght@400;600;700;800;900&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #ffd700;
+            --deep-gold: #daa520;
+            --maroon: #8b0000;
+            --deep-maroon: #5a0000;
+            --cream: #fffaf0;
+            --ivory: #fffff0;
+            --light-ivory: #fffef9;
+            --white: #ffffff;
+            --dark-text: #2c1810;
+            --light-text: #5a4d3e;
+            --light-shadow: rgba(139, 0, 0, 0.08);
+            --medium-shadow: rgba(139, 0, 0, 0.15);
+            --gold-gradient: linear-gradient(135deg, #ffd700 0%, #daa520 50%, #b8860b 100%);
+            --maroon-gradient: linear-gradient(135deg, #8b0000 0%, #5a0000 100%);
+            --light-gradient: linear-gradient(135deg, #fffaf0 0%, #fffff0 100%);
+            --glass: rgba(255, 255, 255, 0.9);
+            --accent: #6366f1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark-text);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            cursor: default;
+        }
+
+        /* ADVANCED PARALLAX BACKGROUND */
+        .bg-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #fff, #f3f4f6);
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.15;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(0,0) scale(1); }
+            to { transform: translate(100px, 100px) scale(1.1); }
+        }
+
+        /* SPLASH SCREEN TERMINAL */
+        #splash-terminal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 250, 240, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 1;
+            pointer-events: none;
+        }
+
+        .terminal-window {
+            width: 90%;
+            max-width: 700px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 40px 80px rgba(0,0,0, 0.1),
+                0 0 50px rgba(255, 215, 0, 0.15);
+            overflow: hidden;
+            transform: translateY(20px);
+            animation: windowAppear 0.5s ease-out 0.3s forwards;
+        }
+
+        @keyframes windowAppear {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .terminal-header {
+            background: linear-gradient(135deg, #e2e8f0, #f8fafc);
+            padding: 18px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 10px;
+        }
+
+        .terminal-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+        }
+
+        .terminal-title {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: #475569;
+            margin-left: auto;
+            opacity: 0.8;
+        }
+
+        .terminal-content {
+            padding: 35px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: #475569;
+            min-height: 350px;
+            max-height: 450px;
+            overflow-y: hidden;
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .terminal-line {
+            margin-bottom: 14px;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: typeIn 0.4s ease forwards;
+        }
+
+        .terminal-line .cmd { color: var(--gold); font-weight: 500; }
+        .terminal-line .path { color: var(--accent); }
+        .terminal-line .comment { color: #94a3b8; font-style: italic; }
+        .terminal-line .success { color: #10b981; font-weight: 600; }
+        .terminal-line .error { color: #ef4444; }
+        .terminal-line .highlight { color: var(--maroon); font-weight: 600; }
+        .terminal-line .warning { color: #f59e0b; }
+
+        @keyframes typeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* MAIN CONTAINER */
+        .luxury-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            padding: 0 20px;
+            opacity: 0;
+            animation: fadeInMain 0.8s ease-out 4.5s forwards;
+        }
+
+        @keyframes fadeInMain {
+            to { opacity: 1; }
+        }
+
+        /* NAVIGATION - LUXURY LIGHT THEME */
+        .luxury-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 4rem;
+            z-index: 1000;
+            background: rgba(255, 250, 240, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+            transform: translateY(0);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            animation: fadeInNav 0.8s ease-out 4.7s forwards;
+        }
+
+        @keyframes fadeInNav {
+            to { opacity: 1; }
+        }
+
+        .nav-scrolled {
+            padding: 1rem 4rem;
+            background: rgba(255, 250, 240, 0.99);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-logo {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-family: 'Cinzel', serif;
+            color: var(--maroon);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        /* GRAND HEADER */
+        .grand-header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 30%, rgba(255, 215, 0, 0.05) 100%);
+            z-index: -1;
+        }
+
+        /* DIVINE SYMBOL */
+        .divine-symbol {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 3rem;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 0 40px rgba(255, 215, 0, 0.3),
+                inset 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: 
+                divineGlow 3s ease-in-out infinite alternate,
+                subtleFloat 6s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        .divine-symbol::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.3;
+            filter: blur(20px);
+            animation: pulseRing 3s ease-in-out infinite;
+        }
+
+        @keyframes divineGlow {
+            0% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.3); }
+            100% { box-shadow: 0 0 60px rgba(255, 215, 0, 0.5); }
+        }
+
+        /* INNOVATIVE COUNTDOWN TIMER */
+        .countdown-container {
+            margin: 3rem 0;
+            position: relative;
+            animation: dateDisplayEntrance 1.5s ease-out 0.7s both;
+            opacity: 0;
+            transform: perspective(1000px) rotateX(10deg);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .countdown-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--maroon);
+            letter-spacing: 8px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .countdown-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: var(--gold-gradient);
+        }
+
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .countdown-unit {
+            text-align: center;
+            min-width: 140px;
+            position: relative;
+            padding: 2rem 1.5rem;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.08),
+                0 0 20px rgba(255, 215, 0, 0.12);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .countdown-unit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gold-gradient);
+        }
+
+        .countdown-unit:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.12),
+                0 0 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .countdown-number {
+            font-family: 'Fira Code', monospace;
+            font-size: 4rem;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            position: relative;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .countdown-number::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--maroon-gradient);
+            border-radius: 3px;
+        }
+
+        .countdown-label {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            color: var(--maroon);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        .countdown-progress {
+            width: 100%;
+            height: 6px;
+            background: rgba(139, 0, 0, 0.1);
+            border-radius: 3px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .countdown-progress-bar {
+            height: 100%;
+            background: var(--gold-gradient);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        /* MAIN TITLE */
+        .invitation-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 8rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 1.5rem 0;
+            text-shadow: 
+                3px 3px 10px rgba(0, 0, 0, 0.1),
+                0 0 30px rgba(255, 215, 0, 0.2);
+            position: relative;
+            line-height: 1;
+            animation: titleReveal 1.5s ease-out 0.3s both;
+            opacity: 0;
+        }
+
+        @keyframes titleReveal {
+            from { 
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+                filter: blur(5px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .invitation-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 3px;
+            background: var(--gold-gradient);
+            border-radius: 3px;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        /* SUBTITLE */
+        .invitation-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--maroon);
+            letter-spacing: 15px;
+            margin: 2.5rem 0;
+            text-transform: uppercase;
+            position: relative;
+            padding: 1rem 0;
+            animation: subtitleReveal 1.5s ease-out 0.5s both;
+            opacity: 0;
+        }
+
+        .invitation-subtitle::before,
+        .invitation-subtitle::after {
+            content: '❖';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 2.5rem;
+            animation: sparkle 2s infinite;
+        }
+
+        .invitation-subtitle::before { left: -80px; }
+        .invitation-subtitle::after { right: -80px; }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
+            50% { opacity: 0.6; transform: translateY(-50%) scale(1.2); }
+        }
+
+        @keyframes subtitleReveal {
+            from { 
+                opacity: 0;
+                letter-spacing: 30px;
+                filter: blur(3px);
+            }
+            to { 
+                opacity: 1;
+                letter-spacing: 15px;
+                filter: blur(0);
+            }
+        }
+
+        /* GRAND DATE DISPLAY */
+        .grand-date-display {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 25px;
+            padding: 3rem;
+            margin: 3rem auto;
+            max-width: 900px;
+            width: 90%;
+            position: relative;
+            overflow: hidden;
+            animation: dateDisplayEntrance 1.5s ease-out 0.7s both;
+            opacity: 0;
+            transform: perspective(1000px) rotateX(10deg);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.08),
+                0 0 30px rgba(255, 215, 0, 0.1);
+        }
+
+        .grand-date-display:hover {
+            transform: perspective(1000px) rotateX(0deg) translateY(-10px);
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.12),
+                0 0 40px rgba(255, 215, 0, 0.15);
+        }
+
+        @keyframes dateDisplayEntrance {
+            from { 
+                opacity: 0;
+                transform: perspective(1000px) rotateX(30deg) translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: perspective(1000px) rotateX(10deg) translateY(0);
+            }
+        }
+
+        .month-year {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            color: var(--maroon);
+            letter-spacing: 20px;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .month-year::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 2px;
+            background: var(--gold-gradient);
+        }
+
+        .dates-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .date-item {
+            text-align: center;
+            position: relative;
+            padding: 1.5rem;
+            min-width: 220px;
+            transition: transform 0.4s ease;
+        }
+
+        .date-item:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .date-number {
+            font-family: 'Great Vibes', cursive;
+            font-size: 7rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+            text-shadow: 0 0 25px rgba(255, 215, 0, 0.2);
+            display: block;
+            margin-bottom: 0.5rem;
+            animation: numberGlow 3s infinite alternate;
+        }
+
+        @keyframes numberGlow {
+            0% { filter: brightness(1); }
+            100% { filter: brightness(1.2); }
+        }
+
+        .date-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--maroon);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            padding-top: 1rem;
+        }
+
+        .date-label::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--maroon-gradient);
+        }
+
+        /* LUXURY SECTIONS */
+        .luxury-section {
+            min-height: 100vh;
+            padding: 6rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            opacity: 0;
+            transform: translateY(80px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+
+        .luxury-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--maroon);
+            margin-bottom: 4rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: var(--gold-gradient);
+            border-radius: 2px;
+        }
+
+        /* COUPLE SECTION */
+        .couple-section {
+            background: linear-gradient(to bottom, 
+                transparent 0%, 
+                rgba(255, 215, 0, 0.03) 50%, 
+                transparent 100%);
+        }
+
+        .couple-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6rem;
+            margin: 3rem 0;
+            width: 100%;
+            max-width: 1400px;
+            perspective: 1000px;
+        }
+
+        /* BEAUTIFUL LIGHT CARDS */
+        .luxury-card {
+            width: 420px;
+            background: var(--white);
+            border-radius: 25px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.1),
+                0 0 40px rgba(255, 215, 0, 0.1);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .luxury-card:hover {
+            transform: translateY(-20px) rotateY(5deg);
+            box-shadow: 
+                0 40px 80px rgba(0, 0, 0, 0.15),
+                0 0 60px rgba(255, 215, 0, 0.2);
+        }
+
+        .luxury-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--gold-gradient);
+        }
+
+        .person-icon {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 2.5rem;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            box-shadow: 
+                0 20px 40px rgba(255, 215, 0, 0.3),
+                inset 0 10px 20px rgba(255, 255, 255, 0.4);
+            position: relative;
+            animation: iconFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+
+        .person-icon::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            opacity: 0.2;
+            filter: blur(20px);
+            z-index: -1;
+        }
+
+        .person-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            background: var(--maroon-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .person-details {
+            text-align: center;
+            font-size: 1.3rem;
+            color: var(--light-text);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .person-details p {
+            margin-bottom: 0.8rem;
+        }
+
+        .person-quote {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            color: #666;
+            text-align: center;
+            margin-top: 2rem;
+            font-style: italic;
+            position: relative;
+            padding: 1rem;
+        }
+
+        .person-quote::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--gold);
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .united-symbol {
+            font-family: 'Great Vibes', cursive;
+            font-size: 8rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0 3rem;
+            animation: 
+                unitedGlow 3s ease-in-out infinite alternate,
+                subtleRotate 10s linear infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
+        }
+
+        @keyframes unitedGlow {
+            0% { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3)); }
+            100% { filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.5)); }
+        }
+
+        /* EVENTS SECTION */
+        .events-section {
+            background: linear-gradient(45deg, 
+                rgba(255, 250, 240, 0.9) 0%, 
+                rgba(255, 255, 255, 0.9) 100%);
+        }
+
+        .events-display {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 3rem;
+            margin: 3rem 0;
+            width: 100%;
+            max-width: 1400px;
+            flex-wrap: wrap;
+        }
+
+        .event-card {
+            flex: 1;
+            min-width: 380px;
+            max-width: 550px;
+            background: var(--white);
+            border-radius: 25px;
+            padding: 3.5rem 3rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.1),
+                0 0 40px rgba(255, 215, 0, 0.1);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 
+                0 40px 80px rgba(0, 0, 0, 0.15),
+                0 0 60px rgba(255, 215, 0, 0.2);
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--gold-gradient);
+        }
+
+        .event-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--maroon);
+            margin-bottom: 2.5rem;
+            position: relative;
+            padding-bottom: 1.5rem;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .event-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: var(--gold-gradient);
+            transition: width 0.6s ease;
+        }
+
+        .event-card:hover .event-title::after {
+            width: 200px;
+        }
+
+        .event-details {
+            font-size: 1.4rem;
+            color: var(--light-text);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            flex-grow: 1;
+        }
+
+        .event-line {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding: 1.2rem;
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border-left: 3px solid var(--gold);
+        }
+
+        .event-line:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateX(5px);
+        }
+
+        .event-line i {
+            color: var(--gold);
+            font-size: 1.6rem;
+            width: 30px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .event-info {
+            flex: 1;
+        }
+
+        .venue-name {
+            font-weight: 700;
+            color: var(--maroon);
+            font-size: 1.6rem;
+            margin-bottom: 0.3rem;
+            line-height: 1.3;
+        }
+
+        .venue-address {
+            color: var(--light-text);
+            margin-bottom: 0.3rem;
+            font-size: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .luxury-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            background: var(--maroon-gradient);
+            color: white;
+            padding: 1.5rem 3.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 10px 30px rgba(139, 0, 0, 0.2),
+                0 0 20px rgba(255, 215, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            margin-top: auto;
+            align-self: center;
+        }
+
+        .luxury-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transition: left 0.8s ease;
+        }
+
+        .luxury-btn:hover::before {
+            left: 100%;
+        }
+
+        .luxury-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 20px 40px rgba(139, 0, 0, 0.3),
+                0 0 30px rgba(255, 215, 0, 0.3);
+            background: linear-gradient(135deg, #5a0000 0%, #8b0000 100%);
+        }
+
+        /* PARENTS SECTION */
+        .parents-section {
+            background: linear-gradient(to bottom, 
+                rgba(255, 250, 240, 0.9) 0%, 
+                rgba(255, 255, 255, 0.9) 100%);
+        }
+
+        .parents-display {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 4rem;
+            margin: 3rem 0;
+            width: 100%;
+            max-width: 1200px;
+            flex-wrap: wrap;
+        }
+
+        .parents-card {
+            flex: 1;
+            min-width: 350px;
+            max-width: 500px;
+            background: var(--white);
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.08),
+                0 0 30px rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.6s ease;
+        }
+
+        .parents-card:hover {
+            transform: translateY(-15px);
+        }
+
+        .parents-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--gold-gradient);
+        }
+
+        .parents-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--maroon);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .parents-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: var(--gold-gradient);
+        }
+
+        .parents-list {
+            list-style: none;
+        }
+
+        .parent-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding: 1.2rem;
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+            border-left: 3px solid var(--gold);
+        }
+
+        .parent-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .parent-item i {
+            color: var(--gold);
+            font-size: 1.8rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 50%;
+        }
+
+        .parent-info {
+            flex: 1;
+        }
+
+        .parent-name {
+            font-size: 1.6rem;
+            color: var(--maroon);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .parent-detail {
+            font-size: 1.2rem;
+            color: var(--light-text);
+            font-style: italic;
+        }
+
+        /* GRAND FOOTER */
+        .grand-footer {
+            background: linear-gradient(135deg, 
+                rgba(255, 250, 240, 0.9) 0%, 
+                rgba(255, 255, 255, 0.9) 100%);
+            padding: 8rem 2rem 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 6rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { filter: brightness(1); }
+            100% { filter: brightness(1.3); }
+        }
+
+        .closing-message {
+            font-size: 1.8rem;
+            color: var(--dark-text);
+            line-height: 1.8;
+            margin-bottom: 4rem;
+            font-weight: 300;
+            position: relative;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .closing-message::before,
+        .closing-message::after {
+            content: '"';
+            font-size: 6rem;
+            color: var(--gold);
+            position: absolute;
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        .closing-message::before {
+            top: -30px;
+            left: 20px;
+        }
+
+        .closing-message::after {
+            bottom: -50px;
+            right: 20px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--maroon);
+            margin: 3rem 0;
+            position: relative;
+            display: inline-block;
+        }
+
+        .signature::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -150px;
+            right: -150px;
+            height: 2px;
+            background: var(--gold-gradient);
+            transform: translateY(-50%);
+        }
+
+        /* MINIMALISTIC CREDIT SECTION */
+        .credit-section {
+            margin-top: 6rem;
+            padding-top: 4rem;
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+            position: relative;
+        }
+
+        .credit-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.08),
+                0 0 30px rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .credit-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gold-gradient);
+        }
+
+        .credit-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--light-text);
+            letter-spacing: 4px;
+            margin-bottom: 2rem;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .designer-signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 2rem 0;
+            position: relative;
+            display: inline-block;
+            animation: signaturePulse 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes signaturePulse {
+            0% { 
+                transform: scale(1);
+                filter: brightness(1);
+            }
+            100% { 
+                transform: scale(1.05);
+                filter: brightness(1.2);
+            }
+        }
+
+        .designer-tagline {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--light-text);
+            font-style: italic;
+            margin: 2rem 0;
+            line-height: 1.6;
+        }
+
+        .minimal-icons {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2rem 0;
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--gold);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .icon-circle:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .footer-note {
+            font-size: 1.1rem;
+            color: #888;
+            margin-top: 3rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* SCROLL PROGRESS */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--gold-gradient);
+            z-index: 1001;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        /* CONFETTI */
+        #confettiContainer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1400px) {
+            .invitation-title { font-size: 7rem; }
+            .united-symbol { font-size: 7rem; margin: 0 2rem; }
+            .couple-display { gap: 4rem; }
+            .luxury-card { width: 380px; }
+            .countdown-unit { min-width: 120px; }
+            .countdown-number { font-size: 3.5rem; }
+            .event-card { min-width: 350px; }
+        }
+
+        @media (max-width: 1200px) {
+            .invitation-title { font-size: 6rem; }
+            .section-title { font-size: 4.5rem; }
+            .couple-display { flex-direction: column; gap: 3rem; }
+            .united-symbol { 
+                font-size: 6rem; 
+                margin: 2rem 0; 
+                transform: rotate(90deg); 
+            }
+            .dates-container { gap: 3rem; }
+            .countdown-timer { gap: 1.5rem; }
+            .countdown-unit { min-width: 100px; padding: 1.5rem 1rem; }
+            .countdown-number { font-size: 3rem; }
+            .events-display { gap: 2rem; }
+            .event-card { min-width: 320px; }
+        }
+
+        @media (max-width: 992px) {
+            .invitation-title { font-size: 5rem; }
+            .invitation-subtitle { font-size: 2.2rem; letter-spacing: 12px; }
+            .section-title { font-size: 4rem; }
+            .date-number { font-size: 6rem; }
+            .luxury-card, .event-card, .parents-card { width: 350px; }
+            .nav-links { gap: 2rem; }
+            .luxury-nav { padding: 1.2rem 2rem; }
+            .event-title { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .invitation-title { font-size: 4rem; }
+            .invitation-subtitle { 
+                font-size: 1.8rem; 
+                letter-spacing: 10px; 
+                margin: 2rem 0; 
+            }
+            .invitation-subtitle::before,
+            .invitation-subtitle::after { display: none; }
+            .section-title { font-size: 3.5rem; }
+            .date-number { font-size: 5rem; }
+            .date-item { min-width: 200px; padding: 1.2rem; }
+            .luxury-card, .event-card, .parents-card { 
+                width: 90%; 
+                max-width: 450px; 
+                padding: 2.5rem 2rem;
+            }
+            .person-icon { width: 140px; height: 140px; font-size: 3.5rem; }
+            .person-name { font-size: 3rem; }
+            .final-title { font-size: 4.5rem; }
+            .designer-signature { font-size: 4rem; }
+            .nav-links { display: none; }
+            .countdown-timer { gap: 1rem; }
+            .countdown-unit { min-width: 80px; padding: 1.2rem 0.8rem; }
+            .countdown-number { font-size: 2.5rem; }
+            .countdown-label { font-size: 1rem; }
+            .event-card { min-width: 280px; padding: 2.5rem 2rem; }
+            .event-title { font-size: 2.2rem; }
+            .event-details { font-size: 1.2rem; }
+            .venue-name { font-size: 1.4rem; }
+            .venue-address { font-size: 1.1rem; }
+            .luxury-btn { padding: 1.2rem 2.5rem; font-size: 1.1rem; }
+            .terminal-window { max-width: 500px; }
+            .terminal-content { padding: 25px; font-size: 0.8rem; }
+        }
+
+        @media (max-width: 480px) {
+            .invitation-title { font-size: 3.2rem; }
+            .invitation-subtitle { font-size: 1.5rem; letter-spacing: 8px; }
+            .section-title { font-size: 2.8rem; }
+            .month-year { font-size: 2.2rem; letter-spacing: 15px; }
+            .date-number { font-size: 4.5rem; }
+            .date-label { font-size: 1.4rem; }
+            .person-icon { width: 120px; height: 120px; font-size: 3rem; }
+            .person-name { font-size: 2.8rem; }
+            .person-details { font-size: 1.2rem; }
+            .event-card, .parents-card { padding: 2rem 1.5rem; }
+            .event-title { font-size: 2rem; }
+            .final-title { font-size: 3.5rem; }
+            .designer-signature { font-size: 3.5rem; }
+            .divine-symbol { width: 120px; height: 120px; margin-bottom: 2rem; }
+            .grand-footer { padding: 6rem 1rem 4rem; }
+            .credit-container { padding: 2rem; }
+            .countdown-timer { gap: 0.8rem; flex-wrap: wrap; }
+            .countdown-unit { min-width: 70px; padding: 1rem 0.5rem; }
+            .countdown-number { font-size: 2.2rem; }
+            .countdown-label { font-size: 0.9rem; }
+            .event-card { min-width: 100%; padding: 1.8rem 1.5rem; }
+            .event-line { padding: 1rem; }
+            .event-line i { font-size: 1.4rem; }
+            .luxury-btn { padding: 1rem 2rem; font-size: 1rem; }
+            .terminal-window { max-width: 90%; }
+            .terminal-content { padding: 20px; font-size: 0.75rem; min-height: 300px; }
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            .luxury-nav,
+            .scroll-progress,
+            #splash-terminal,
+            #confettiContainer {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .luxury-section {
+                min-height: auto !important;
+                page-break-inside: avoid;
+            }
+            
+            .luxury-card,
+            .event-card,
+            .parents-card {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ADVANCED BACKGROUND -->
+    <div class="bg-blobs">
+        <div class="blob" style="width:400px; height:400px; background:#e0e7ff; top:-10%; left:-10%;"></div>
+        <div class="blob" style="width:300px; height:300px; background:#fae8ff; bottom:10%; right:-5%;"></div>
+        <div class="blob" style="width:200px; height:200px; background:#fff7ed; top:40%; left:20%;"></div>
+    </div>
+
+    <!-- SPLASH SCREEN TERMINAL -->
+    <div id="splash-terminal">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-dots">
+                    <div class="terminal-dot" style="background:#ff5f56"></div>
+                    <div class="terminal-dot" style="background:#ffbd2e"></div>
+                    <div class="terminal-dot" style="background:#27c93f"></div>
+                </div>
+                <div class="terminal-title">wedding_system_init</div>
+            </div>
+            <div class="terminal-content" id="terminal-content"></div>
+        </div>
+    </div>
+
+    <!-- SCROLL PROGRESS -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ELEGANT NAVIGATION -->
+    <nav class="luxury-nav">
+        <a href="#" class="nav-logo">K & A</a>
+        <div class="nav-links">
+            <a href="#couple" class="nav-link">THE COUPLE</a>
+            <a href="#events" class="nav-link">EVENTS</a>
+            <a href="#parents" class="nav-link">BLESSINGS</a>
+            <a href="#footer" class="nav-link">INVITATION</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <div class="luxury-container">
+        <!-- GRAND HEADER -->
+        <header class="grand-header" id="header">
+            <div class="header-overlay"></div>
+            
+            <div class="divine-symbol">
+                <i class="fas fa-heart" style="font-size: 4rem; color: white;"></i>
+            </div>
+            
+            <h1 class="invitation-title">Karthick & Adhira</h1>
+            
+            <div class="invitation-subtitle">GRAND WEDDING CELEBRATION</div>
+
+            <!-- INNOVATIVE COUNTDOWN TIMER -->
+            <div class="countdown-container">
+                <div class="countdown-title">COUNTDOWN TO OUR WEDDING</div>
+                <div class="countdown-timer">
+                    <div class="countdown-unit">
+                        <div class="countdown-number" id="days">00</div>
+                        <div class="countdown-label">DAYS</div>
+                        <div class="countdown-progress">
+                            <div class="countdown-progress-bar" id="days-progress"></div>
+                        </div>
+                    </div>
+                    <div class="countdown-unit">
+                        <div class="countdown-number" id="hours">00</div>
+                        <div class="countdown-label">HOURS</div>
+                        <div class="countdown-progress">
+                            <div class="countdown-progress-bar" id="hours-progress"></div>
+                        </div>
+                    </div>
+                    <div class="countdown-unit">
+                        <div class="countdown-number" id="minutes">00</div>
+                        <div class="countdown-label">MINUTES</div>
+                        <div class="countdown-progress">
+                            <div class="countdown-progress-bar" id="minutes-progress"></div>
+                        </div>
+                    </div>
+                    <div class="countdown-unit">
+                        <div class="countdown-number" id="seconds">00</div>
+                        <div class="countdown-label">SECONDS</div>
+                        <div class="countdown-progress">
+                            <div class="countdown-progress-bar" id="seconds-progress"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <p style="font-size: 1.6rem; max-width: 800px; margin: 2rem auto 4rem; color: var(--light-text); line-height: 1.8; padding: 0 2rem; font-weight: 300;">
+                With divine blessings and heartfelt joy, we invite you to celebrate our sacred union
+                as we embark on a beautiful journey of love, commitment, and togetherness.
+            </p>
+            
+            <div class="grand-date-display">
+                <div class="month-year">FEBRUARY 2026</div>
+                <div class="dates-container">
+                    <div class="date-item">
+                        <div class="date-number">06</div>
+                        <div class="date-label">SACRED WEDDING</div>
+                    </div>
+                    <div class="date-item">
+                        <div class="date-number">08</div>
+                        <div class="date-label">GRAND RECEPTION</div>
+                    </div>
+                </div>
+                <p style="color: var(--light-text); margin-top: 2rem; font-size: 1.2rem; font-style: italic;">
+                    <i class="fas fa-chevron-down" style="margin-right: 10px; animation: subtleFloat 2s infinite;"></i>
+                    Scroll to explore our celebration
+                </p>
+            </div>
+        </header>
+
+        <!-- COUPLE SECTION -->
+        <section class="luxury-section couple-section" id="couple">
+            <h2 class="section-title">THE COUPLE</h2>
+            
+            <div class="couple-display">
+                <!-- GROOM CARD -->
+                <div class="luxury-card">
+                    <div class="person-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="person-name">A. Karthick</h3>
+                    <div class="person-details">
+                        <p><strong>Bachelor of Engineering (B.E.)</strong></p>
+                        <p>RD Department, Ooty</p>
+                        <p>The Nilgiris, Tamil Nadu</p>
+                        <p style="color: var(--gold); margin-top: 1rem; font-weight: 600;">
+                            <i class="fas fa-star"></i> Governance Executive
+                        </p>
+                    </div>
+                    <div class="person-quote">
+                        A man of integrity, passion, and boundless kindness
+                    </div>
+                </div>
+                
+                <!-- UNITED SYMBOL -->
+                <div class="united-symbol">&</div>
+                
+                <!-- BRIDE CARD -->
+                <div class="luxury-card">
+                    <div class="person-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="person-name">B. Adhira</h3>
+                    <div class="person-details">
+                        <p><strong>M.Sc., Ph.D (Mathematics)</strong></p>
+                        <p>Professor, SRM University</p>
+                        <p>Chennai, Tamil Nadu</p>
+                        <p style="color: var(--gold); margin-top: 1rem; font-weight: 600;">
+                            <i class="fas fa-graduation-cap"></i> Academic Scholar
+                        </p>
+                    </div>
+                    <div class="person-quote">
+                        A beautiful soul with grace, wisdom, and compassion
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENTS SECTION -->
+        <section class="luxury-section events-section" id="events">
+            <h2 class="section-title">EVENTS</h2>
+            
+            <div class="events-display">
+                <!-- WEDDING EVENT -->
+                <div class="event-card">
+                    <h3 class="event-title">Sacred Wedding</h3>
+                    <div class="event-details">
+                        <div class="event-line">
+                            <i class="far fa-calendar-alt"></i>
+                            <div class="event-info">
+                                <div class="venue-name">Friday, 06th February 2026</div>
+                                <div class="venue-address">Date</div>
+                            </div>
+                        </div>
+                        <div class="event-line">
+                            <i class="far fa-clock"></i>
+                            <div class="event-info">
+                                <div class="venue-name">9:00 AM - 10:00 AM</div>
+                                <div class="venue-address">Time</div>
+                            </div>
+                        </div>
+                        <div class="event-line">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="event-info">
+                                <div class="venue-name">Manushri Mahal</div>
+                                <div class="venue-address">Teachers Colony, Karamadai</div>
+                                <div class="venue-address">Mettupalayam, Tamil Nadu</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="font-style: italic; color: var(--light-text); margin: 2rem 0; padding: 1rem; border-left: 3px solid var(--gold); background: rgba(255, 215, 0, 0.05);">
+                        Join us for the sacred union with traditional ceremonies, Vedic rituals, and blessings from elders.
+                    </p>
+                    <a href="https://maps.google.com/?q=Manushri+Mahal+Mettupalayam" target="_blank" class="luxury-btn">
+                        <i class="fas fa-map-marked-alt"></i>
+                        VIEW ON GOOGLE MAPS
+                    </a>
+                </div>
+                
+                <!-- RECEPTION EVENT -->
+                <div class="event-card">
+                    <h3 class="event-title">Grand Reception</h3>
+                    <div class="event-details">
+                        <div class="event-line">
+                            <i class="far fa-calendar-alt"></i>
+                            <div class="event-info">
+                                <div class="venue-name">Sunday, 08th February 2026</div>
+                                <div class="venue-address">Date</div>
+                            </div>
+                        </div>
+                        <div class="event-line">
+                            <i class="far fa-clock"></i>
+                            <div class="event-info">
+                                <div class="venue-name">12:00 PM - 3:00 PM</div>
+                                <div class="venue-address">Time</div>
+                            </div>
+                        </div>
+                        <div class="event-line">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="event-info">
+                                <div class="venue-name">Vokkaligar Kalyana Mandapam</div>
+                                <div class="venue-address">Goodshed Road</div>
+                                <div class="venue-address">Ooty, The Nilgiris</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="font-style: italic; color: var(--light-text); margin: 2rem 0; padding: 1rem; border-left: 3px solid var(--gold); background: rgba(255, 215, 0, 0.05);">
+                        An elegant evening of celebration, fine dining, music, and blessings with family and friends.
+                    </p>
+                    <a href="https://maps.google.com/?q=Vokkaligar+Kalyana+Mandapam+Ooty" target="_blank" class="luxury-btn">
+                        <i class="fas fa-map-marked-alt"></i>
+                        VIEW ON GOOGLE MAPS
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PARENTS SECTION -->
+        <section class="luxury-section parents-section" id="parents">
+            <h2 class="section-title">BLESSINGS</h2>
+            
+            <div class="parents-display">
+                <!-- GROOM'S PARENTS -->
+                <div class="parents-card">
+                    <h3 class="parents-title">Groom's Family</h3>
+                    <ul class="parents-list">
+                        <li class="parent-item">
+                            <i class="fas fa-user-tie"></i>
+                            <div class="parent-info">
+                                <div class="parent-name">Mr. M. Anbakan</div>
+                                <div class="parent-detail">SO - TNFRS, Ooty</div>
+                            </div>
+                        </li>
+                        <li class="parent-item">
+                            <i class="fas fa-user"></i>
+                            <div class="parent-info">
+                                <div class="parent-name">Mrs. R. Jayalakshmi</div>
+                                <div class="parent-detail">Emerald, Ooty</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- BRIDE'S PARENTS -->
+                <div class="parents-card">
+                    <h3 class="parents-title">Bride's Family</h3>
+                    <ul class="parents-list">
+                        <li class="parent-item">
+                            <i class="fas fa-user-tie"></i>
+                            <div class="parent-info">
+                                <div class="parent-name">Mr. Balan Nair</div>
+                                <div class="parent-detail">RETD - TNSTC</div>
+                            </div>
+                        </li>
+                        <li class="parent-item">
+                            <i class="fas fa-user"></i>
+                            <div class="parent-info">
+                                <div class="parent-name">Mrs. M. Gandhimathi</div>
+                                <div class="parent-detail">With Love & Blessings</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- BLESSING MESSAGE -->
+            <div style="max-width: 800px; width: 90%; margin-top: 5rem; padding: 3rem; background: var(--white); border-radius: 20px; text-align: center; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08); border: 1px solid rgba(255, 215, 0, 0.3);">
+                <h3 style="color: var(--maroon); font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 2rem;">
+                    <i class="fas fa-hands-praying" style="color: var(--gold); margin-right: 15px;"></i>
+                    Our Heartfelt Invitation
+                </h3>
+                <p style="font-size: 1.4rem; color: var(--light-text); line-height: 1.8; margin-bottom: 2rem;">
+                    With the blessings of our families and the divine grace above,<br>
+                    we invite you to witness and celebrate our union of love.
+                </p>
+                <p style="font-size: 1.6rem; color: var(--maroon); font-family: 'Dancing Script', cursive; font-weight: 600;">
+                    Your presence will make our special day complete
+                </p>
+            </div>
+        </section>
+
+        <!-- GRAND FOOTER -->
+        <footer class="grand-footer" id="footer">
+            <div class="footer-content">
+                <h3 class="final-title">Karthick & Adhira</h3>
+                
+                <div class="closing-message">
+                    As we begin this beautiful journey hand in hand,<br>
+                    we are honored to have you share in our joy.<br>
+                    Your presence will add warmth and blessings to our celebration,<br>
+                    creating memories that will last a lifetime.
+                </div>
+                
+                <div class="signature">With Love & Gratitude</div>
+
+                <!-- MINIMALISTIC CREDIT SECTION -->
+                <div class="credit-section">
+                    <div class="credit-container">
+                        <div class="credit-title">CRAFTED WITH PRECISION</div>
+                        <div class="designer-signature">Prajwal</div>
+                        <div class="designer-tagline">
+                            Where elegance meets innovation, creating digital experiences that celebrate life's precious moments.
+                        </div>
+                        <div class="minimal-icons">
+                            <div class="icon-circle">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="icon-circle">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="icon-circle">
+                                <i class="fas fa-magic"></i>
+                            </div>
+                        </div>
+                        <div class="footer-note">
+                            A digital masterpiece created for the celebration of love<br>
+                            February 2026 | All Rights Reserved
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- CONFETTI CONTAINER -->
+    <div id="confettiContainer"></div>
+
+    <script>
+        // SPLASH SCREEN TERMINAL
+        const splashTerminal = document.getElementById('splash-terminal');
+        const terminalContent = document.getElementById('terminal-content');
+        
+        const terminalLogs = [
+            "<span class='cmd'>$</span> <span class='path'>./wedding_system</span> --initialize",
+            "<span class='comment'>// Initializing Love Release v2.0.26...</span>",
+            "<span class='success'>[OK]</span> System boot sequence started",
+            "<span class='cmd'>$</span> <span class='path'>git</span> commit -m 'Initial Love Release'",
+            "<span class='success'>[SUCCESS]</span> Commit created: 'Initial Love Release'",
+            "<span class='cmd'>$</span> <span class='path'>npm</span> install @karthick @adhira",
+            "<span class='comment'>// Resolving dependencies...</span>",
+            "<span class='success'>[SUCCESS]</span> Dependencies installed successfully",
+            "<span class='cmd'>$</span> <span class='path'>node</span> build_love.js",
+            "<span class='comment'>// Building love_v2.0.26.css...</span>",
+            "<span class='success'>[SUCCESS]</span> Styles compiled successfully",
+            "<span class='cmd'>$</span> <span class='path'>webpack</span> --config wedding.config.js",
+            "<span class='comment'>// Compiling Groom: Karthick.js...</span>",
+            "<span class='success'>[SUCCESS]</span> Groom compiled successfully",
+            "<span class='comment'>// Compiling Bride: Adhira.js...</span>",
+            "<span class='success'>[SUCCESS]</span> Bride compiled successfully",
+            "<span class='cmd'>$</span> <span class='path'>docker</span> run --name wedding -p 2026:2026",
+            "<span class='success'>[SUCCESS]</span> Container running on port 2026",
+            "<span class='cmd'>$</span> <span class='path'>systemctl</span> start wedding.service",
+            "<span class='success'>[SUCCESS]</span> Wedding service started",
+            "<span class='cmd'>$</span> <span class='path'>echo</span> <span class='highlight'>'Wedding system is now LIVE!'</span>",
+            "<span class='comment'>// System Status: <span class='success'>OPERATIONAL</span></span>",
+            "<span class='comment'>// Deployment Complete: February 2026</span>",
+            "<span class='comment'>// Loading main interface...</span>"
+        ];
+        
+        let logIndex = 0;
+        let lineDelay = 200; // Start with 200ms between lines
+        let speedUpFactor = 0.9; // Each line appears faster
+        
+        function typeTerminalLog() {
+            if (logIndex < terminalLogs.length) {
+                const line = document.createElement('div');
+                line.className = 'terminal-line';
+                line.innerHTML = terminalLogs[logIndex];
+                terminalContent.appendChild(line);
+                terminalContent.scrollTop = terminalContent.scrollHeight;
+                logIndex++;
+                
+                // Speed up as we go (first lines are slower, last lines faster)
+                const currentDelay = Math.max(80, lineDelay * Math.pow(speedUpFactor, logIndex));
+                setTimeout(typeTerminalLog, currentDelay);
+            } else {
+                // Terminal finished loading, fade out after 0.5 seconds
+                setTimeout(() => {
+                    splashTerminal.style.opacity = '0';
+                    splashTerminal.style.pointerEvents = 'none';
+                    setTimeout(() => {
+                        splashTerminal.style.display = 'none';
+                    }, 800);
+                }, 500);
+            }
+        }
+        
+        // Start terminal animation immediately
+        setTimeout(typeTerminalLog, 300);
+        
+        // INNOVATIVE COUNTDOWN TIMER
+        const targetDate = new Date("Feb 6, 2026 09:00:00").getTime();
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+                
+                // Update progress bars
+                const totalDays = 365;
+                const progressDays = Math.min(100, Math.max(0, ((totalDays - days) / totalDays) * 100));
+                document.getElementById('days-progress').style.width = `${progressDays}%`;
+                
+                document.getElementById('hours-progress').style.width = `${((24 - hours) / 24) * 100}%`;
+                document.getElementById('minutes-progress').style.width = `${((60 - minutes) / 60) * 100}%`;
+                document.getElementById('seconds-progress').style.width = `${((60 - seconds) / 60) * 100}%`;
+                
+                // Add subtle pulsing animation
+                if (seconds % 2 === 0) {
+                    document.querySelectorAll('.countdown-unit').forEach(unit => {
+                        unit.style.transform = 'translateY(-5px) scale(1.02)';
+                    });
+                } else {
+                    document.querySelectorAll('.countdown-unit').forEach(unit => {
+                        unit.style.transform = 'translateY(0) scale(1)';
+                    });
+                }
+            } else {
+                // Wedding has happened!
+                document.querySelectorAll('.countdown-number').forEach(el => {
+                    el.textContent = '00';
+                });
+                document.querySelector('.countdown-title').textContent = 'WEDDING DAY HAS ARRIVED!';
+                document.querySelectorAll('.countdown-progress-bar').forEach(el => {
+                    el.style.width = '100%';
+                });
+            }
+        }
+        
+        // Update countdown immediately and then every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // SCROLL EFFECTS
+        window.addEventListener('scroll', function() {
+            // Scroll progress
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+            
+            // Navbar effect
+            const nav = document.querySelector('.luxury-nav');
+            if (window.scrollY > 30) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+            
+            // Section reveal
+            const sections = document.querySelectorAll('.luxury-section');
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (sectionTop < windowHeight * 0.85) {
+                    section.classList.add('visible');
+                    
+                    // Add confetti for certain sections
+                    if ((section.id === 'couple' || section.id === 'events') && !section.dataset.confetti) {
+                        section.dataset.confetti = 'true';
+                        setTimeout(createConfetti, 200);
+                    }
+                }
+            });
+        });
+        
+        // SMOOTH SCROLLING
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // CONFETTI SYSTEM
+        function createConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#ffd700', '#daa520', '#8b0000', '#ffffff', '#6366f1'];
+            const shapes = ['circle', 'square', 'triangle'];
+            
+            for (let i = 0; i < 40; i++) {
+                const confetti = document.createElement('div');
+                const shape = shapes[Math.floor(Math.random() * shapes.length)];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                confetti.style.position = 'fixed';
+                confetti.style.width = `${Math.random() * 15 + 5}px`;
+                confetti.style.height = confetti.style.width;
+                confetti.style.backgroundColor = color;
+                confetti.style.left = `${Math.random() * 100}vw`;
+                confetti.style.top = '-20px';
+                confetti.style.opacity = Math.random() * 0.7 + 0.3;
+                confetti.style.zIndex = '9998';
+                confetti.style.pointerEvents = 'none';
+                
+                if (shape === 'circle') {
+                    confetti.style.borderRadius = '50%';
+                } else if (shape === 'triangle') {
+                    confetti.style.width = '0';
+                    confetti.style.height = '0';
+                    confetti.style.backgroundColor = 'transparent';
+                    confetti.style.borderLeft = `8px solid transparent`;
+                    confetti.style.borderRight = `8px solid transparent`;
+                    confetti.style.borderBottom = `16px solid ${color}`;
+                }
+                
+                // Animation
+                const animation = confetti.animate([
+                    {
+                        transform: `translateY(0) rotate(0deg)`,
+                        opacity: 1
+                    },
+                    {
+                        transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 720}deg) translateX(${Math.random() * 200 - 100}px)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                });
+                
+                container.appendChild(confetti);
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+        
+        // INTERACTIVE HOVER EFFECTS
+        document.querySelectorAll('.luxury-card, .event-card, .parents-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.zIndex = '10';
+                this.style.transition = 'transform 0.3s ease, box-shadow 0.3s ease';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.zIndex = '';
+            });
+        });
+        
+        // DATE ITEM HOVER EFFECTS
+        document.querySelectorAll('.date-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                const number = this.querySelector('.date-number');
+                if (number) {
+                    number.style.animation = 'numberGlow 0.3s ease-in-out infinite alternate';
+                }
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                const number = this.querySelector('.date-number');
+                if (number) {
+                    number.style.animation = 'numberGlow 3s ease-in-out infinite alternate';
+                }
+            });
+        });
+        
+        // INITIALIZE
+        window.dispatchEvent(new Event('scroll'));
+        
+        // Add initial confetti after splash screen
+        setTimeout(() => {
+            createConfetti();
+        }, 5000);
+        
+        // EVENT CARDS ALIGNMENT FIX
+        function alignEventCards() {
+            const eventCards = document.querySelectorAll('.event-card');
+            if (eventCards.length >= 2) {
+                // Get the height of the tallest card
+                const heights = Array.from(eventCards).map(card => card.offsetHeight);
+                const maxHeight = Math.max(...heights);
+                
+                // Set all cards to the same height
+                eventCards.forEach(card => {
+                    card.style.minHeight = `${maxHeight}px`;
+                });
+            }
+        }
+        
+        // Call alignment function on load and resize
+        window.addEventListener('load', alignEventCards);
+        window.addEventListener('resize', alignEventCards);
+    </script>
+</body>
+</html>
